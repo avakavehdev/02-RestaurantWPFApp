@@ -1,0 +1,28 @@
+﻿<Window x:Class="RestApp.Views.OrderItemsListPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RestApp.Views"
+        mc:Ignorable="d"
+        Title="Order-Items List" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal">
+            <Button x:Name="btnDelete" Padding="5" Margin="5" Content="Delete Order" Click="btnDelete_Click" Background="#0d47a1" Foreground="White"></Button>
+        </StackPanel>
+        <ListView Grid.Row="1" x:Name="lstOrderItems" Background="AntiqueWhite" HorizontalAlignment="Left" Width="800">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Width="200" Header="ID" DisplayMemberBinding="{Binding ID}"></GridViewColumn>
+                    <GridViewColumn Width="200" Header="MenuItemTitle" DisplayMemberBinding="{Binding MenuItemTitle}"></GridViewColumn>  <!--Joloye Binding asami'e tuye DB ro midim, yani ina kodum satre DB'e to hastan.-->
+                    <GridViewColumn Width="200" Header="NumberOfOrder" DisplayMemberBinding="{Binding NumberOfOrder}"></GridViewColumn>
+                    <GridViewColumn Width="200" Header="SpecialFeatures" DisplayMemberBinding="{Binding SpecialFeatures}"></GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
+</Window>

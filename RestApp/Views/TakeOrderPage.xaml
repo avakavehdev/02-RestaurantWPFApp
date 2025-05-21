@@ -1,0 +1,92 @@
+﻿<Window x:Class="RestApp.Views.TakeOrderPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RestApp.Views"
+        mc:Ignorable="d"
+        Title="Take Order" Height="671" Width="712">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!--Grid.Row="1"-->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Label Content="Food:"  VerticalAlignment="Center" FontFamily="Calibri" FontSize="18" FontWeight="Bold" Background="#e3f2fd"></Label>
+            <ComboBox Grid.Row="1"  Name="cmbFoods"  IsTextSearchEnabled="True" TextSearch.TextPath="Title" IsEditable="True"></ComboBox>
+
+            <Label Content="Drink:" Grid.Column="1"  VerticalAlignment="Center"  FontFamily="Calibri" FontSize="18" FontWeight="Bold" Background="#e3f2fd"></Label>
+            <ComboBox Grid.Row="1" Grid.Column="1"   Name="cmbDrinks"  IsTextSearchEnabled="True" TextSearch.TextPath="Title" IsEditable="True"></ComboBox>
+
+            <Label Content="Dessert:" Grid.Column="2" VerticalAlignment="Center"  FontFamily="Calibri" FontSize="18" FontWeight="Bold" Background="#e3f2fd"></Label>
+            <ComboBox Grid.Row="1" Grid.Column="2"   Name="cmbDesserts"  IsTextSearchEnabled="True" TextSearch.TextPath="Title" IsEditable="True"></ComboBox>
+        </Grid>
+
+        <!--Grid.Row="2,3"-->
+        <Label Content="Special Features : " Grid.Row="2" VerticalAlignment="Center"  FontFamily="Calibri" FontSize="18" FontWeight="Bold" Background="#e3f2fd"></Label>
+        <TextBox x:Name="txtSpecialFeatures" FontWeight="Bold" Grid.Row="3" ></TextBox>
+
+        <!--Grid.Row="4,5"-->
+        <Label Content="Number of Ordered Item : " Grid.Row="4" VerticalAlignment="Center" FontFamily="Calibri" FontSize="18" FontWeight="Bold" Background="#e3f2fd"></Label>
+        <TextBox x:Name="txtNumberOfOrder" FontWeight="Bold" Grid.Row="5" ></TextBox>
+
+        <!--Grid.Row="6"-->
+        <Grid Grid.Row="6"  >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="btnAddToList" Background="#3760e3" Foreground="White" Content="Add Item" Click="btnAddToList_Click" />
+            <Button Grid.Column="1" Background="#b30600" Foreground="White" x:Name="btnRemoveFromList"  Content="Remove Item" Click="BtnRemoveFromList_OnClick"/>
+        </Grid>
+
+        <!--Grid.Row="7"-->
+        <ListView x:Name="lstOrderItems" Grid.Row="7" MinHeight="200">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Width="200" Header="Menu Item Title" DisplayMemberBinding="{Binding MenuItemTitle}"></GridViewColumn>
+                    <GridViewColumn Width="200" Header="Number of Ordered Item" DisplayMemberBinding="{Binding NumberOfOrder}"></GridViewColumn>
+                    <GridViewColumn Width="200" Header="Special Features" DisplayMemberBinding="{Binding SpecialFeatures}"></GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <!--Grid.Row="8,9"-->
+        <Label Content="Order Date: " Grid.Row="8" FontFamily="Calibri" FontSize="18" FontWeight="Bold" Background="#e3f2fd"></Label>
+        <DatePicker Grid.Row="9" x:Name="txtDate"></DatePicker>
+
+        <!--Grid.Row="10"-->
+        <Grid Grid.Row="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="btnList" Background="#3760e3" Foreground="White" Content="View Orders" Click="btnList_Click"></Button>
+            <Button x:Name="btnSave" Background="#29af34" Foreground="White" Grid.Column="1" Content="Save Order" Click="btnSave_Click"></Button>
+        </Grid>
+    </Grid>
+</Window>

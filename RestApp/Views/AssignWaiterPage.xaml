@@ -1,0 +1,32 @@
+﻿<Window x:Class="RestApp.Views.AssignWaiterPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RestApp.Views"
+        mc:Ignorable="d"
+        Title="Assign Waiter" Height="252" Width="550">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="135"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!--Waiters-->
+        <Label Content="Waiters: "  HorizontalAlignment="Left" VerticalAlignment="Center" FontFamily="Calibri" FontSize="18" FontWeight="Bold"></Label>
+        <ComboBox x:Name="cmbWaiter" Grid.Row="0" Grid.Column="1" ></ComboBox>
+
+        <!--Selected Tables Summery-->
+        <Label Content="Reserved Tables: " Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center"  FontFamily="Calibri" FontSize="18" FontWeight="Bold"></Label>
+        <TextBox IsReadOnly="True" x:Name="txtSelectedTables" Grid.Row="1" Grid.Column="1"></TextBox>
+
+        <!--Save Button-->
+        <Button x:Name="btnAssignToCustomer" Click="Button_Click" Background="#0d47a1" Foreground="White" Margin="80,10,10,10" FontSize="22" Width="140" HorizontalAlignment="Left" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="Save"></Button>
+    </Grid>
+</Window>

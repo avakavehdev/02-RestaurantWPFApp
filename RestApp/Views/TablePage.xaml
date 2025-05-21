@@ -1,0 +1,34 @@
+﻿    <Window x:Class="RestApp.TablePage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RestApp"
+        mc:Ignorable="d"
+        WindowState="Maximized" ResizeMode="NoResize" WindowStyle="None"
+        KeyDown="Window_KeyDown"
+        Title="Tables" Height="450" Width="800">
+    <ScrollViewer Padding="70" MouseDown="UIElement_OnMouseDown_">
+        
+        <Grid Name="VeryMainGrid">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="45"></RowDefinition>
+                <RowDefinition Height="45"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+            </Grid.RowDefinitions>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="btnAssignToWaiter" Click="btnAssignToWaiter_Click" FontSize="22" Margin="10 0 0 0" Width="240"  Content="Assign Table To Waiter" Background="#0d47a1" Foreground="White"></Button>
+                <Button x:Name="btnOrder" Click="btnOrder_Click" FontSize="22" Margin="10 0 0 0" Width="130" Content="Take Order" Background="#0d47a1" Foreground="White"></Button>
+                <Button x:Name="btnPayment" FontSize="22" Margin="10 0 0 0" Width="110" Content="Payment" Click="btnPayment_Click" Background="#0d47a1" Foreground="White"></Button>
+                <Button x:Name="btnWaiterReport" Click="btnWaiterReport_Click" FontSize="22" Margin="10 0 0 0" Width="215" Content="Waiters Sale Report" Background="#0d47a1" Foreground="White"></Button>
+                <Button x:Name="btnTotalSaleReport" Click="btnTotalSaleReport_Click" FontSize="22" Margin="10 0 0 0" Width="185" Content="Total Sale Report" Background="#0d47a1" Foreground="White"></Button>
+                <Button Background="Purple" FontSize="22" Margin="10 0 0 0" Width="150" Click="Button_Click" Content="Close" Foreground="White"></Button>
+            </StackPanel>
+
+            <Grid Name="MainGrid" Grid.Row="2">
+
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</Window>
